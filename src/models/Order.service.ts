@@ -4,7 +4,7 @@ import OrderModel from "../schema/Order.model";
 import { shapeIntoMongooseObjectId } from "../libs/config";
 import Errors, { HttpCode, Message } from "../libs/Errors";
 import { ObjectId } from "mongoose";
-import OrderItemModel from "../schema/OrderItem.model.";
+import OrderItemModel from "../schema/OrderItem.model";
 import { OrderStatus } from "../libs/enums/order.enum";
 import MemberService from "./Member.service";
 
