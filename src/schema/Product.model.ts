@@ -1,5 +1,5 @@
 import mongoose, { Schema } from "mongoose";
-import { ProductCollection, ProductSize, ProductStatus, ProductVolume } from "../libs/enums/product.enum";
+import { ProductCollection, ProductSize, ProductStatus, ProductWeight } from "../libs/enums/product.enum";
 
 const productSchema = new Schema(
     {
@@ -36,10 +36,10 @@ const productSchema = new Schema(
             default: ProductSize.NORMAL,
         },
 
-        productVolume: {
+        productWeight: {
             type: Number,
-            enum: ProductVolume,
-            default: ProductVolume.ONE,
+            enum: ProductWeight,
+            default: ProductWeight.NONE,
         },
 
         productDesc: {
@@ -64,7 +64,7 @@ productSchema.index(
     {
         productName: 1,
         productSize: 1,
-        productVolume: 1,
+        productWeight: 1,
     },
     { unique: true }
 );

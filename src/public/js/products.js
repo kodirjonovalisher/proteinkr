@@ -1,16 +1,6 @@
 console.log("Products frontend javascript file");
 
 $(function () {
-    $(".product-collection").on("change", () => {
-        const selectedValue = $(".product-collection").val();
-        if (selectedValue === "DRINK") {
-            $("#product-collection").hide();
-            $("#product-volume").show();
-        } else {
-            $("#product-volume").hide();
-            $("#product-collection").show();
-        }
-    });
     $("#process-btn").on("click", () => {
         $(".dish-container").slideToggle(500);
         $("#process-btn").css("display", "none");
@@ -48,7 +38,7 @@ function validateForm() {
     const productName = $(".product-name").val();
     const productPrice = $(".product-price").val();
     const productLeftCount = $(".product-left-count").val();
-    const productCollection = $(".product-collectin").val();
+    const productCollection = $(".product-collection").val();
     const productDesc = $(".product-desc").val();
     const productStatus = $(".product-status").val();
 
