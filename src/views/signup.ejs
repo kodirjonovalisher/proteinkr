@@ -1,73 +1,62 @@
 <%- include('includes/header') %>
 
-  <link rel="stylesheet" type="text/css" href="/css/signup.css" />
+<body>
+  <%- include('includes/nav', { active: 'signup' }) %>
 
-  <body>
-    <div class="signup-container">
-      <form onsubmit="return validateSignupForm()" action="/admin/signup" method="POST" enctype="multipart/form-data">
-        <div class="signup-frame" style="width: 650px">
-          <div class="signup-top">
-            <span>Signup</span>
-            <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-            <p>
-              Already signed up?
-              <a href="/admin/login" style="color: #6440fb">Login</a>
-            </p>
-          </div>
-
-          <div class="sign-input-frame" style="justify-content: space-between">
-            <div class="sign-up-frame">
-              <label>Username *</label>
-              <input type="text" name="memberNick" class="member-nick" placeholder="Username" value="" />
-            </div>
-            <div class="sign-up-frame">
-              <label>Phone *</label>
-              <input type="text" name="memberPhone" class="member-phone" placeholder="Phone" value="" />
-            </div>
-          </div>
-          <div class="sign-input-frame" style="justify-content: space-between">
-            <div class="sign-up-frame">
-              <label>Password *</label>
-              <input type="password" name="memberPassword" class="member-password" placeholder="Password" value="" />
-            </div>
-            <div class="sign-up-frame">
-              <label>Repeat password *</label>
-              <input type="password" name="confirmPassword" class="confirm-password" placeholder="Repeat password"
-                value="" />
-            </div>
-          </div>
-
-          <div class="signup-input-frame">
-            <div class="media-frame">
-              <img class="upload-img-frame" src="/img/default.jpeg" />
-              <div class="upload-container">
-                <span class="media-text">Profile image</span>
-                <div class="file-box bs3-primary preview-image" style="margin-top: 25px; display: flex">
-                  <input class="upload-name" value="Choose image" disabled="disabled" />
-                  <label for="input-file" class="file-input-label">Upload Image</label>
-                  <input type="file" id="input-file" class="upload-hidden form-control-file member-image"
-                    name="memberImage" />
-                </div>
-                <p class="thumbnail-desc">
-                  Please upload a profile image.<br />
-                  Attention only:.jpg, .jpeg, or .png. <br />
-                  formats allowed!
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <input name="memberType" value="ADMIN" hidden />
-
-          <button class="signup-btn btn" name="signup" type="submit">
-            Signup
-          </button>
+  <main class="page page-center">
+    <div class="split">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Admin panel</div>
+          <h1 class="hero-title">Set up your<br /><span class="soft">store</span>.</h1>
+          <p class="hero-text">Create the admin account. Only one admin can exist, so keep these details safe.</p>
         </div>
-      </form>
+        <%- include('includes/hero-art') %>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Create admin</h2>
+        <p class="card-text">Choose a nickname and password for the store admin.</p>
+        <form class="form form-tight" onsubmit="return validateSignupForm()" action="/admin/signup" method="POST"
+          enctype="multipart/form-data">
+          <label class="field">Nickname
+            <input class="input member-nick" type="text" name="memberNick" placeholder="e.g. admin_kr" />
+          </label>
+          <label class="field">Phone
+            <input class="input member-phone" type="text" name="memberPhone" placeholder="010-1234-5678" />
+          </label>
+          <div class="pair">
+            <label class="field">Password
+              <input class="input member-password" type="password" name="memberPassword" placeholder="Password" />
+            </label>
+            <label class="field">Repeat password
+              <input class="input confirm-password" type="password" name="confirmPassword"
+                placeholder="Repeat password" />
+            </label>
+          </div>
+          <div class="field">Profile image
+            <div class="avatar-row">
+              <div class="avatar" id="avatar-preview">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+                </svg>
+              </div>
+              <label class="btn btn-secondary btn-sm file-btn">Choose image
+                <input type="file" class="member-image" name="memberImage" accept=".jpg,.jpeg,.png" />
+              </label>
+            </div>
+            <span class="file-name" id="file-name">JPG, JPEG or PNG</span>
+          </div>
+          <button class="btn btn-primary btn-block" name="signup" type="submit">Create admin</button>
+        </form>
+        <div class="card-foot">Already have an account? <a href="/admin/login">Log in</a></div>
+      </section>
     </div>
+  </main>
 
+  <script type="text/javascript" src="/js/signup.js"></script>
+</body>
 
-    <script type="text/javascript" src="/js/signup.js"></script>
-  </body>
-
-  <%- include('includes/footer') %>
+<%- include('includes/footer') %>

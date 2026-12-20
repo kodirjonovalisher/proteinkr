@@ -1,45 +1,50 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/login.css" />
-
 <body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
-      </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Username *</label>
-          <input
-            type="text"
-            name="memberNick"
-            class="member-nick"
-            placeholder="Username"
-            value=""
-            required
-          />
+  <%- include('includes/nav', { active: 'login' }) %>
+
+  <main class="page page-center">
+    <div class="split">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Admin panel</div>
+          <h1 class="hero-title">Run your<br /><span class="soft">store</span>.</h1>
+          <p class="hero-text">Products, stock and member status in one place.</p>
         </div>
-        <div class="login-input-container">
-          <label>Password *</label>
-          <input
-            type="password"
-            name="memberPassword"
-            class="member-password"
-            placeholder="Password"
-            value=""
-            required
-          />
-        </div>
-      </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
+        <%- include('includes/hero-art') %>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Log in</h2>
+        <p class="card-text">Sign in with your admin nickname and password.</p>
+        <form class="form" action="/admin/login" method="POST">
+          <label class="field">Nickname
+            <span class="input-wrap">
+              <input class="input member-nick" type="text" name="memberNick" placeholder="e.g. admin_kr" required />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
+              </svg>
+            </span>
+          </label>
+          <label class="field">Password
+            <span class="input-wrap">
+              <input class="input member-password" type="password" name="memberPassword" placeholder="Password"
+                required />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 018 0v3" />
+              </svg>
+            </span>
+          </label>
+          <button class="btn btn-primary btn-block" name="login" type="submit">Log in</button>
+        </form>
+        <div class="card-foot">No account? <a href="/admin/signup">Create admin</a></div>
+      </section>
     </div>
-  </form>
+  </main>
 </body>
 
 <%- include('includes/footer') %>
