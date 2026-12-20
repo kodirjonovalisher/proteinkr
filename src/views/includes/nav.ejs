@@ -1,0 +1,19 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="brand" href="/admin">PROTEIN <span class="brand-chip">KR</span></a>
+      <span class="admin-chip">ADMIN</span>
+    </div>
+    <nav class="nav" aria-label="Admin menu">
+      <a href="/admin" class="<%= active === 'home' ? 'active' : '' %>">Home</a>
+      <% if (!member) { %>
+        <a href="/admin/login" class="<%= active === 'login' ? 'active' : '' %>">Log in</a>
+        <a href="/admin/signup" class="<%= active === 'signup' ? 'active' : '' %>">Sign up</a>
+      <% } else { %>
+        <a href="/admin/product/all" class="<%= active === 'products' ? 'active' : '' %>">Products</a>
+        <a href="/admin/user/all" class="<%= active === 'users' ? 'active' : '' %>">Users</a>
+        <a href="/admin/logout" onclick="return confirm('Do you want to log out?')">Log out</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

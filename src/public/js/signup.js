@@ -1,62 +1,46 @@
 console.log("Signup frontend javascript file");
 
-
+const VALID_IMAGE_TYPES = ["image/jpg", "image/jpeg", "image/png"];
 
 $(function () {
-    const fileTarget = $(".file-box .upload-hidden");
-    let filename;
-    // window.fileReader nu state property
-    fileTarget.on("change", function () {
-        if (window.FileReader) {
-            const uploadFile = $(this)[0].files[0];
-            const fileType = uploadFile["type"];
-            const validImageType = ["image/jpg", "image/jpeg", "image/png"];
-            if (!validImageType.includes(fileType)) {
-                alert("Please insert only jpeg, jpg and png!");
-            } else {
-                if (uploadFile) {
-                    console.log(URL.createObjectURL(uploadFile));
-                    $(".upload-img-frame")
-                        .attr("src", URL.createObjectURL(uploadFile))
-                        .addClass("success");
+    $(".member-image").on("change", function () {
+        const file = this.files[0];
+        if (!file) return;
 
-                }
-                filename = $(this)[0].files[0].name;
-            }
-            $(this).siblings(".upload-name").val(filename);
+        if (!VALID_IMAGE_TYPES.includes(file.type)) {
+            alert("Please insert only jpeg, jpg and png!");
+            this.value = "";
+            return;
         }
+
+        $("#file-name").text(file.name);
+        const reader = new FileReader();
+        reader.onload = () => {
+            $("#avatar-preview").empty().append($("<img>", { src: reader.result, alt: "" }));
+        };
+        reader.readAsDataURL(file);
     });
-
-
 });
 
 function validateSignupForm() {
     const memberNick = $(".member-nick").val();
-    const memberPHone = $(".member-phone").val();
+    const memberPhone = $(".member-phone").val();
     const memberPassword = $(".member-password").val();
-    const confirmPasswrod = $(".confirm-password").val();
+    const confirmPassword = $(".confirm-password").val();
 
-    if (
-        memberNick === "" ||
-        memberPHone === "" ||
-        memberPassword === "" ||
-        confirmPasswrod === ""
-    ) {
+    if (memberNick === "" || memberPhone === "" || memberPassword === "" || confirmPassword === "") {
         alert("Please insert all required inputs!");
         return false;
     }
 
-    if (memberPassword !== confirmPasswrod) {
+    if (memberPassword !== confirmPassword) {
         alert("Password differs, please check!");
         return false;
     }
 
-    const memberImage = $(".member-image")?.get(0)?.files[0]
-        ? $(".member-image").get(0).files[0].name : null;
-
-    if (!memberImage) {
+    if (!$(".member-image").get(0).files[0]) {
         alert("Please insert a profile image!");
         return false;
     }
-
+    return true;
 }
