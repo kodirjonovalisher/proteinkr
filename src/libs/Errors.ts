@@ -16,10 +16,10 @@ export enum Message {
     UPDATE_FAILED = "Update is failed!",
 
     NO_MEMBER_NICK = "No member with that member nick",
-    TOKEN_CREATION_FAILED = "Token creaation error",
-    BLOCKED_USER = "You have been blocked, contact resturant",
-    USED_NICK_PHONE = "You are  inserting already used nick or phone",
-    WRONG_PASSWORD = " Wrong password  entered please try again later",
+    TOKEN_CREATION_FAILED = "Token creation failed",
+    BLOCKED_USER = "You have been blocked, please contact the store",
+    USED_NICK_PHONE = "This nick or phone is already in use",
+    WRONG_PASSWORD = "Wrong password, please try again",
     NOT_AUTHENTICATED = "You are not authenticated, please login first",
 
 }

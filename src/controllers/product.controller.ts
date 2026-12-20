@@ -86,7 +86,7 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
         })
 
         await productService.createNewproduct(data);
-        res.send(`<script>alert("$Succsessufully creation!"); window.location.replace("/admin/product/all") </script>`);
+        res.send(`<script>alert("Product created successfully!"); window.location.replace("/admin/product/all") </script>`);
 
 
     } catch (err) {
