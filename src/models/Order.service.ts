@@ -1,10 +1,10 @@
 import { Member } from "../libs/types/member";
 import { Order, OrderInquiry, OrderItemInput, OrderUpdateInput } from "../libs/types/order";
 import OrderModel from "../schema/Order.model";
-import { shapeIntoMongooseObjectId } from "../libs/config";
+import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, shapeIntoMongooseObjectId } from "../libs/config";
 import Errors, { HttpCode, Message } from "../libs/Errors";
 import { ObjectId } from "mongoose";
-import OrderItemModel from "../schema/OrderItem.model.";
+import OrderItemModel from "../schema/OrderItem.model";
 import { OrderStatus } from "../libs/enums/order.enum";
 import MemberService from "./Member.service";
 
@@ -28,7 +28,7 @@ class OrderService {
         const amount = input.reduce((accumulator: number, item: OrderItemInput) => {
             return accumulator + item.itemPrice * item.itemQuantity;
         }, 0);
-        const delivery = amount < 100 ? 5 : 0;
+        const delivery = amount < FREE_DELIVERY_THRESHOLD ? DELIVERY_FEE : 0;
         try {
             const newOrder: Order = await this.orderModel.create({
                 orderTotal: amount + delivery,

@@ -16,12 +16,11 @@ class MemberService {
     /**SPA */
 
 
-    public async getRestaurant(): Promise<Member> {
+    public async getAdmin(): Promise<Member> {
         const result = await this.memberModel
-            .findOne({ memberType: MemberType.RESTUARANT })
+            .findOne({ memberType: MemberType.ADMIN })
             .lean()
             .exec();
-        result.target = "Test"
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
         return result;
     }
@@ -129,14 +128,12 @@ class MemberService {
 
     public async processSignup(input: MemberInput): Promise<Member> {
         const exist = await this.memberModel
-            .findOne({ memberType: MemberType.RESTUARANT })
+            .findOne({ memberType: MemberType.ADMIN })
             .exec();
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 
-        console.log("before:", input.memberPassword);
         const salt = await bcrypt.genSalt();
         input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
-        console.log("after:", input.memberPassword);
 
         try {
             const result = await this.memberModel.create(input);

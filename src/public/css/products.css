@@ -31,7 +31,7 @@
   font-family: monospace;
 }
 
-.products-container .restaurant-menu-frame {
+.products-container .product-list-frame {
   position: relative;
   padding-bottom: 80px;
   width: 100%;
@@ -42,7 +42,7 @@
   align-items: center;
 }
 
-.products-container .restaurant-menu-frame .board {
+.products-container .product-list-frame .board {
   position: relative;
   margin-top: 100px;
   width: 1320px;

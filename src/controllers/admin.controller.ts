@@ -8,9 +8,9 @@ import { userInfo } from "os";
 
 const memberService = new MemberService();
 
-const restuarantController: T = {};
+const adminController: T = {};
 
-restuarantController.goHome = (req: Request, res: Response) => {
+adminController.goHome = (req: Request, res: Response) => {
     try {
         console.log("goHome");
         res.render("home");
@@ -22,7 +22,7 @@ restuarantController.goHome = (req: Request, res: Response) => {
 };
 
 
-restuarantController.getSignup = (req: Request, res: Response) => {
+adminController.getSignup = (req: Request, res: Response) => {
     try {
         console.log("getLogin");
         res.render("signup");
@@ -33,7 +33,7 @@ restuarantController.getSignup = (req: Request, res: Response) => {
 };
 
 
-restuarantController.getLogin = (req: Request, res: Response) => {
+adminController.getLogin = (req: Request, res: Response) => {
     try {
         console.log("getLogin");
         res.render("login");
@@ -44,10 +44,9 @@ restuarantController.getLogin = (req: Request, res: Response) => {
 };
 
 
-restuarantController.processSignup = async (req: AdminRequest, res: Response) => {
+adminController.processSignup = async (req: AdminRequest, res: Response) => {
     try {
         console.log("processSignup");
-        console.log(req.body);
         const file = req.file;
         if (!file)
             throw new Errors(HttpCode.BAD_REQUEST, Message.SOMETHING_WENT_WRONG);
@@ -56,7 +55,7 @@ restuarantController.processSignup = async (req: AdminRequest, res: Response) =>
 
         const newMember: MemberInput = req.body;
         newMember.memberImage = file?.path.replace(/\\/g, "/");
-        newMember.memberType = MemberType.RESTUARANT;
+        newMember.memberType = MemberType.ADMIN;
         const result = await memberService.processSignup(newMember);
 
         // TODO: SESSIONS  AUTHUCATION
@@ -78,7 +77,7 @@ restuarantController.processSignup = async (req: AdminRequest, res: Response) =>
 
 
 
-restuarantController.processLogin = async (req: AdminRequest, res: Response) => {
+adminController.processLogin = async (req: AdminRequest, res: Response) => {
     try {
         console.log("processLogin");
 
@@ -101,7 +100,7 @@ restuarantController.processLogin = async (req: AdminRequest, res: Response) => 
 
 
 
-restuarantController.logout = async (req: AdminRequest, res: Response) => {
+adminController.logout = async (req: AdminRequest, res: Response) => {
     try {
         console.log("logout");
         req.session.destroy(function () {
@@ -114,7 +113,7 @@ restuarantController.logout = async (req: AdminRequest, res: Response) => {
     }
 };
 
-restuarantController.getUsers = async (req: Request, res: Response) => {
+adminController.getUsers = async (req: Request, res: Response) => {
     try {
         console.log("getUsers");
         const result = await memberService.getUsers();
@@ -127,7 +126,7 @@ restuarantController.getUsers = async (req: Request, res: Response) => {
     }
 };
 
-restuarantController.updateChosenUser = async (req: Request, res: Response) => {
+adminController.updateChosenUser = async (req: Request, res: Response) => {
     try {
         console.log("updateChosenUser");
         const result = await memberService.updateChosenUser(req.body);
@@ -143,7 +142,7 @@ restuarantController.updateChosenUser = async (req: Request, res: Response) => {
 };
 
 
-restuarantController.checkAuthSession = async (req: AdminRequest, res: Response) => {
+adminController.checkAuthSession = async (req: AdminRequest, res: Response) => {
     try {
         console.log("checkAuthSession");
 
@@ -158,13 +157,13 @@ restuarantController.checkAuthSession = async (req: AdminRequest, res: Response)
     }
 };
 
-restuarantController.verifyRestuarnat = (
+adminController.verifyAdmin = (
     req: AdminRequest,
     res: Response,
     next: NextFunction
 ) => {
 
-    if (req.session?.member?.memberType === MemberType.RESTUARANT) {
+    if (req.session?.member?.memberType === MemberType.ADMIN) {
         req.member = req.session.member;
         next();
     }
@@ -175,5 +174,5 @@ restuarantController.verifyRestuarnat = (
 };
 
 
-export default restuarantController;
+export default adminController;
 

@@ -55,7 +55,7 @@ function validateSignupForm() {
         ? $(".member-image").get(0).files[0].name : null;
 
     if (!memberImage) {
-        alert("Please insert restuarant image!");
+        alert("Please insert a profile image!");
         return false;
     }
 

@@ -1,50 +1,50 @@
 import express from "express";
 const routerAdmin = express.Router();
-import restuarantController from "./controllers/restuarant.controller";
+import adminController from "./controllers/admin.controller";
 import productController from "./controllers/product.controller";
 import makeUploader from "./libs/utils/uploader";
 
-/** Restuarant */
-routerAdmin.get("/", restuarantController.goHome);
+/** Admin */
+routerAdmin.get("/", adminController.goHome);
 routerAdmin
-    .get("/login", restuarantController.getLogin)
-    .post("/login", restuarantController.processLogin);
+    .get("/login", adminController.getLogin)
+    .post("/login", adminController.processLogin);
 
 routerAdmin
-    .get("/signup", restuarantController.getSignup)
+    .get("/signup", adminController.getSignup)
     .post(
         "/signup", makeUploader("members").single("memberImage"),
-        restuarantController.processSignup);
+        adminController.processSignup);
 
-routerAdmin.get("/logout", restuarantController.logout);
-routerAdmin.get("/check-me", restuarantController.checkAuthSession);
+routerAdmin.get("/logout", adminController.logout);
+routerAdmin.get("/check-me", adminController.checkAuthSession);
 
 /** Product */
 
 routerAdmin.get("/product/all",
-    restuarantController.verifyRestuarnat,
+    adminController.verifyAdmin,
     productController.getAllProducts);
 
 routerAdmin.post("/product/create",
-    restuarantController.verifyRestuarnat,
+    adminController.verifyAdmin,
     //uploadProductImage.single("productImage"),
     makeUploader("products").array("productImages", 5),
     productController.createNewProduct);
 
 routerAdmin.post("/product/:id",
-    restuarantController.verifyRestuarnat,
+    adminController.verifyAdmin,
     productController.updateChosenProduct);
 
 
 /** Users */
 
 routerAdmin.get("/user/all",
-    restuarantController.verifyRestuarnat,
-    restuarantController.getUsers);
+    adminController.verifyAdmin,
+    adminController.getUsers);
 
 routerAdmin.post("/user/edit",
-    restuarantController.verifyRestuarnat,
-    restuarantController.updateChosenUser);
+    adminController.verifyAdmin,
+    adminController.updateChosenUser);
 
 export default routerAdmin;
 
