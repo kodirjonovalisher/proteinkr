@@ -11,7 +11,7 @@
           <h1 class="hero-title">Run your<br /><span class="soft">store</span>.</h1>
           <p class="hero-text">Products, stock and member status in one place.</p>
         </div>
-        <%- include('includes/hero-art') %>
+        <%- include('includes/hero-art', { variant: 'login' }) %>
       </section>
 
       <section class="card">
@@ -41,7 +41,7 @@
           </label>
           <button class="btn btn-primary btn-block" name="login" type="submit">Log in</button>
         </form>
-        <div class="card-foot">No account? <a href="/admin/signup">Create admin</a></div>
+        <div class="card-foot">No account? <a href="/admin/signup">Sign up</a></div>
       </section>
     </div>
   </main>

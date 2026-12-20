@@ -4,22 +4,24 @@
   <%- include('includes/nav', { active: 'home' }) %>
 
   <main class="page page-center">
-    <section class="hero" style="width: 100%">
-      <div>
+    <section class="hero hero-wide" style="width: 100%">
+      <div class="hero-copy">
         <div class="eyebrow">Admin panel</div>
         <h1 class="hero-title">Run your<br /><span class="soft">store</span>.</h1>
         <p class="hero-text">Products, stock and member status in one place.</p>
         <div class="hero-actions">
           <% if (!member) { %>
             <a class="btn btn-primary" href="/admin/login">Log in</a>
-            <a class="btn btn-secondary" href="/admin/signup">Create admin</a>
+            <a class="btn btn-secondary" href="/admin/signup">Sign up</a>
           <% } else { %>
             <a class="btn btn-primary" href="/admin/product/all">Products</a>
             <a class="btn btn-secondary" href="/admin/user/all">Users</a>
           <% } %>
         </div>
       </div>
-      <%- include('includes/hero-art') %>
+      <div class="hero-art-wrap">
+        <%- include('includes/hero-art', { variant: 'home' }) %>
+      </div>
     </section>
   </main>
 </body>
