@@ -1,116 +1,43 @@
 <%
-  /* Product illustrations for the admin hero panels (generic Protein KR packaging).
+  /* Hero product photos for the admin panels (home, login, signup).
+     The photos are cut out, toned down to the admin palette and drawn at ONE common
+     scale: `cm` is each product's real height, so relative sizes are true to life.
+     Files live in src/public/img/hero/ (w/h = file size in px).
      Usage: include('includes/hero-art', { variant: 'home' | 'login' | 'signup' }) */
+  const P = {
+    shaker:   { w: 187, h: 410, cm: 20.5 },
+    whey:     { w: 319, h: 480, cm: 24.0 },
+    creatine: { w: 214, h: 360, cm: 18.0 },
+    arginine: { w: 210, h: 270, cm: 13.5 },
+    bcaa:     { w: 152, h: 310, cm: 15.5 },
+  };
   const scenes = {
-    home: { box: '0 36 740 286', label: 'Shaker, whey protein, creatine, L-arginine and BCAA', items: [['pk-shaker', 60, 298, 1], ['pk-whey', 226, 294, 1], ['pk-creatine', 398, 298, 1], ['pk-arginine', 548, 298, 1], ['pk-bcaa', 680, 298, 1]] },
-    login: { box: '0 40 420 280', label: 'Whey protein and creatine', items: [['pk-creatine', 312, 298, 1.2], ['pk-whey', 118, 296, 1.1]] },
-    signup: { box: '0 24 450 296', label: 'Shaker, BCAA and L-arginine', items: [['pk-arginine', 352, 298, 1.0], ['pk-bcaa', 208, 298, 1.2], ['pk-shaker', 62, 298, 1.1]] },
+    home:   { box: [0, 36, 740, 286], scale: 10.2, gap: 32, label: 'Shaker, whey protein, creatine, L-arginine and BCAA', items: ['shaker', 'whey', 'creatine', 'arginine', 'bcaa'] },
+    login:  { box: [0, 40, 420, 280], scale: 10.4, gap: 34, label: 'Whey protein and creatine', items: ['whey', 'creatine'] },
+    signup: { box: [0, 24, 450, 296], scale: 10.8, gap: 30, label: 'Shaker, BCAA and L-arginine', items: ['shaker', 'bcaa', 'arginine'] },
   };
   const scene = scenes[typeof variant !== 'undefined' ? variant : 'home'] || scenes.home;
+  const base = scene.box[1] + scene.box[3] - 22;               /* y of the shelf line */
+  const dims = scene.items.map(function (k) {
+    const h = P[k].cm * scene.scale;
+    return { k: k, h: h, w: h * P[k].w / P[k].h };
+  });
+  const total = dims.reduce(function (s, d) { return s + d.w; }, 0) + scene.gap * (dims.length - 1);
+  let cursor = scene.box[0] + (scene.box[2] - total) / 2;
+  dims.forEach(function (d) { d.x = cursor; cursor += d.w + scene.gap; });
 %>
-<svg class="hero-art" viewBox="<%= scene.box %>" role="img" aria-label="<%= scene.label %>">
+<svg class="hero-art" viewBox="<%= scene.box.join(' ') %>" role="img" aria-label="<%= scene.label %>">
   <defs>
-    <filter id="pk-blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4" /></filter>
-
-    <linearGradient id="pk-dark" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#0B0B0B" /><stop offset=".14" stop-color="#202020" /><stop offset=".3" stop-color="#3B3B3B" />
-      <stop offset=".5" stop-color="#262626" /><stop offset=".82" stop-color="#131313" /><stop offset="1" stop-color="#080808" />
-    </linearGradient>
-    <linearGradient id="pk-lid" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#101010" /><stop offset=".25" stop-color="#2E2E2E" /><stop offset=".45" stop-color="#1E1E1E" />
-      <stop offset=".85" stop-color="#0F0F0F" /><stop offset="1" stop-color="#070707" />
-    </linearGradient>
-    <linearGradient id="pk-paper" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#A9A6A0" /><stop offset=".18" stop-color="#D9D6D1" /><stop offset=".4" stop-color="#EAE8E4" />
-      <stop offset=".72" stop-color="#CFCCC6" /><stop offset="1" stop-color="#9F9C96" />
-    </linearGradient>
-    <linearGradient id="pk-char" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#1C1B1A" /><stop offset=".18" stop-color="#3A3937" /><stop offset=".34" stop-color="#55534F" />
-      <stop offset=".55" stop-color="#3A3836" /><stop offset=".85" stop-color="#222120" /><stop offset="1" stop-color="#141413" />
-    </linearGradient>
-    <linearGradient id="pk-stone" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#5E5C58" /><stop offset=".2" stop-color="#8A8782" /><stop offset=".38" stop-color="#A19E99" />
-      <stop offset=".7" stop-color="#76736E" /><stop offset="1" stop-color="#4F4D49" />
-    </linearGradient>
-    <linearGradient id="pk-smoke" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#242321" /><stop offset=".2" stop-color="#46443F" /><stop offset=".42" stop-color="#5B5853" />
-      <stop offset=".75" stop-color="#33312F" /><stop offset="1" stop-color="#1D1C1B" />
-    </linearGradient>
-
-    <!-- Whey tub: near-black tub, paper label. Origin = centre of the base; up is negative y. -->
-    <g id="pk-whey">
-      <ellipse cx="0" cy="8" rx="104" ry="9" fill="#181818" opacity=".24" filter="url(#pk-blur)" />
-      <path d="M-85 -150 L-85 0 A85 13 0 0 0 85 0 L85 -150 Z" fill="url(#pk-dark)" />
-      <path d="M-89 -192 L-89 -150 A89 13 0 0 0 89 -150 L89 -192 Z" fill="url(#pk-lid)" />
-      <g stroke="#FFFFFF" stroke-opacity=".07" stroke-width="2"><path d="M-76 -188V-150M-60 -187V-148M-44 -186V-146M-28 -186V-146M-12 -186V-145M4 -186V-145M20 -186V-145M36 -186V-146M52 -187V-147M68 -188V-149" /></g>
-      <ellipse cx="0" cy="-192" rx="89" ry="13" fill="#2C2C2C" />
-      <ellipse cx="0" cy="-192" rx="77" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2" />
-      <path d="M-85 -118 L-85 -38 A85 13 0 0 0 85 -38 L85 -118 A85 13 0 0 1 -85 -118 Z" fill="url(#pk-paper)" />
-      <text x="0" y="-91" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.6" fill="#555">PROTEIN KR</text>
-      <text x="0" y="-55" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="-.5" fill="#181818">WHEY</text>
-      <text x="0" y="-38" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="8" letter-spacing="2.2" fill="#555">PROTEIN · 2 KG</text>
-      <rect x="-60" y="-146" width="8" height="26" rx="4" fill="#FFFFFF" opacity=".09" />
-      <rect x="-60" y="-30" width="8" height="22" rx="4" fill="#FFFFFF" opacity=".09" />
-    </g>
-
-    <!-- Creatine tub: charcoal tub, black lid, paper label. -->
-    <g id="pk-creatine">
-      <ellipse cx="0" cy="7" rx="82" ry="8" fill="#181818" opacity=".24" filter="url(#pk-blur)" />
-      <path d="M-66 -112 L-66 0 A66 11 0 0 0 66 0 L66 -112 Z" fill="url(#pk-char)" />
-      <path d="M-69 -148 L-69 -110 A69 11 0 0 0 69 -110 L69 -148 Z" fill="url(#pk-lid)" />
-      <g stroke="#FFFFFF" stroke-opacity=".07" stroke-width="2"><path d="M-58 -144V-112M-44 -143V-110M-30 -143V-109M-16 -143V-109M-2 -143V-109M12 -143V-109M26 -143V-110M40 -143V-111M54 -144V-112" /></g>
-      <ellipse cx="0" cy="-148" rx="69" ry="11" fill="#2C2C2C" />
-      <ellipse cx="0" cy="-148" rx="59" ry="8.5" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2" />
-      <path d="M-66 -92 L-66 -30 A66 11 0 0 0 66 -30 L66 -92 A66 11 0 0 1 -66 -92 Z" fill="url(#pk-paper)" />
-      <text x="0" y="-70" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6.5" letter-spacing="2.2" fill="#555">PROTEIN KR</text>
-      <text x="0" y="-50" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing=".2" fill="#181818">CREATINE</text>
-      <text x="0" y="-34" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6" letter-spacing="1.4" fill="#555">MONOHYDRATE · 500 G</text>
-      <rect x="-46" y="-108" width="7" height="14" rx="3.5" fill="#FFFFFF" opacity=".1" />
-    </g>
-
-    <!-- L-Arginine tub: low, wide tub in stone grey. -->
-    <g id="pk-arginine">
-      <ellipse cx="0" cy="7" rx="94" ry="8" fill="#181818" opacity=".24" filter="url(#pk-blur)" />
-      <path d="M-76 -78 L-76 0 A76 11 0 0 0 76 0 L76 -78 Z" fill="url(#pk-stone)" />
-      <path d="M-80 -114 L-80 -76 A80 11 0 0 0 80 -76 L80 -114 Z" fill="url(#pk-lid)" />
-      <g stroke="#FFFFFF" stroke-opacity=".07" stroke-width="2"><path d="M-68 -110V-79M-52 -109V-77M-36 -109V-76M-20 -109V-76M-4 -109V-76M12 -109V-76M28 -109V-76M44 -109V-77M60 -110V-79" /></g>
-      <ellipse cx="0" cy="-114" rx="80" ry="11" fill="#2C2C2C" />
-      <ellipse cx="0" cy="-114" rx="69" ry="8.5" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2" />
-      <path d="M-76 -64 L-76 -14 A76 11 0 0 0 76 -14 L76 -64 A76 11 0 0 1 -76 -64 Z" fill="url(#pk-paper)" />
-      <text x="0" y="-41" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6.5" letter-spacing="2.2" fill="#555">PROTEIN KR</text>
-      <text x="0" y="-25" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing=".3" fill="#181818">L-ARGININE</text>
-      <text x="0" y="-11" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6.5" letter-spacing="1.6" fill="#555">300 G</text>
-      <rect x="-56" y="-72" width="7" height="12" rx="3.5" fill="#FFFFFF" opacity=".14" />
-    </g>
-
-    <!-- BCAA bottle: stone-grey capsule bottle, black cap, paper label. -->
-    <g id="pk-bcaa">
-      <ellipse cx="0" cy="6" rx="62" ry="7" fill="#181818" opacity=".24" filter="url(#pk-blur)" />
-      <path d="M-34 -112 L-34 -106 Q-50 -98 -50 -78 L-50 -12 Q-50 0 -38 0 L38 0 Q50 0 50 -12 L50 -78 Q50 -98 34 -106 L34 -112 Z" fill="url(#pk-stone)" />
-      <rect x="-39" y="-146" width="78" height="38" rx="7" fill="url(#pk-lid)" />
-      <g stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2"><path d="M-28 -141V-113M-18 -141V-113M-8 -141V-113M2 -141V-113M12 -141V-113M22 -141V-113M32 -141V-113" /></g>
-      <rect x="-39" y="-146" width="78" height="5" rx="2.5" fill="#FFFFFF" opacity=".08" />
-      <path d="M-50 -84 Q0 -78 50 -84 L50 -14 Q0 -8 -50 -14 Z" fill="url(#pk-paper)" />
-      <text x="0" y="-66" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6" letter-spacing="2" fill="#555">PROTEIN KR</text>
-      <text x="0" y="-40" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="27" letter-spacing=".3" fill="#181818">BCAA</text>
-      <text x="0" y="-24" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="6" letter-spacing="1.5" fill="#555">500 CAPSULES</text>
-      <rect x="-42" y="-96" width="6" height="30" rx="3" fill="#FFFFFF" opacity=".2" />
-    </g>
-
-    <!-- Shaker: smoke-grey body, black lid with flip cap. -->
-    <g id="pk-shaker">
-      <ellipse cx="0" cy="7" rx="56" ry="7" fill="#181818" opacity=".24" filter="url(#pk-blur)" />
-      <path d="M-45 -168 L-40 -14 Q-40 0 -26 0 L26 0 Q40 0 40 -14 L45 -168 Z" fill="url(#pk-smoke)" />
-      <g stroke="#E9E7E5" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"><path d="M28 -140h9M31 -124h6M28 -108h9M31 -92h6M28 -76h9" /></g>
-      <text transform="translate(-4 -84) rotate(-90)" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="2.6" fill="#D6D3CE" opacity=".9">PROTEIN KR</text>
-      <rect x="-49" y="-194" width="98" height="30" rx="9" fill="url(#pk-lid)" />
-      <rect x="-49" y="-194" width="98" height="5" rx="2.5" fill="#FFFFFF" opacity=".08" />
-      <path d="M-34 -194 Q-34 -216 -12 -216 L20 -216 Q34 -216 34 -194 Z" fill="url(#pk-lid)" />
-      <rect x="-48" y="-221" width="26" height="6" rx="3" transform="rotate(-24 -48 -218)" fill="#151515" />
-      <rect x="-30" y="-160" width="7" height="140" rx="3.5" fill="#FFFFFF" opacity=".14" />
-    </g>
+    <radialGradient id="pk-shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#181818" stop-opacity=".30" />
+      <stop offset=".6" stop-color="#181818" stop-opacity=".10" />
+      <stop offset="1" stop-color="#181818" stop-opacity="0" />
+    </radialGradient>
   </defs>
-  <% scene.items.forEach(function (item) { %>
-  <use href="#<%= item[0] %>" transform="translate(<%= item[1] %> <%= item[2] %>) scale(<%= item[3] %>)" />
+  <% dims.forEach(function (d) { %>
+  <ellipse cx="<%= (d.x + d.w / 2).toFixed(1) %>" cy="<%= base - 2 %>" rx="<%= (d.w * 0.62).toFixed(1) %>" ry="8" fill="url(#pk-shadow)" />
+  <% }) %>
+  <% dims.forEach(function (d) { %>
+  <image href="/img/hero/<%= d.k %>.webp" x="<%= d.x.toFixed(1) %>" y="<%= (base - d.h).toFixed(1) %>" width="<%= d.w.toFixed(1) %>" height="<%= d.h.toFixed(1) %>" aria-hidden="true" />
   <% }) %>
 </svg>
