@@ -42,6 +42,20 @@ const productSchema = new Schema(
             default: ProductWeight.NONE,
         },
 
+        /** Liters, for liquids and shakers. 0 means not applicable. */
+        productVolume: {
+            type: Number,
+            default: 0,
+            set: (v: unknown) => (v === "" || v == null ? 0 : v),
+        },
+
+        /** Number of capsules or softgels. 0 means not applicable. */
+        productCapsules: {
+            type: Number,
+            default: 0,
+            set: (v: unknown) => (v === "" || v == null ? 0 : v),
+        },
+
         productDesc: {
             type: String,
 

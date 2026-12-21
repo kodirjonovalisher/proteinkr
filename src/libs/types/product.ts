@@ -11,6 +11,8 @@ export interface Product {
     productLeftCount: number;
     productSize: ProductSize;
     productWeight: number;
+    productVolume: number;
+    productCapsules: number;
     productDesc?: string;
     productImages: string[];
     productViews: number;
@@ -34,6 +36,8 @@ export interface ProductInput {
     productLeftCount: number;
     productSize?: ProductSize;
     productWeight?: number;
+    productVolume?: number;
+    productCapsules?: number;
     productDesc?: string;
     productImages?: string[];
     productViews?: number;
@@ -48,6 +52,8 @@ export interface ProductUpdateInput {
     productLeftCount?: number;
     productSize?: ProductSize;
     productWeight?: number;
+    productVolume?: number;
+    productCapsules?: number;
     productDesc?: string;
     productImages?: string[];
     productViews?: number;

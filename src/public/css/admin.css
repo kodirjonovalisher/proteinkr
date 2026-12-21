@@ -225,6 +225,7 @@ button { cursor: pointer; }
 .table tbody th { text-align: left; font-size: 15px; font-weight: 500; }
 .table .num { text-align: right; }
 .table .price { text-align: right; font-weight: 600; }
+.table .amount { white-space: nowrap; }
 .table .dim { color: var(--muted); }
 .table .zero { color: var(--danger); font-weight: 700; }
 .table .empty { padding: 48px 16px; text-align: center; color: var(--muted); }

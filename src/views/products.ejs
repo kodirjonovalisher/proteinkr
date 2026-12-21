@@ -24,10 +24,10 @@
           <thead>
             <tr>
               <th scope="col" style="width: 6%">No.</th>
-              <th scope="col" style="width: 30%">Name</th>
+              <th scope="col" style="width: 28%">Name</th>
               <th scope="col" style="width: 11%">Type</th>
               <th scope="col" style="width: 9%">Size</th>
-              <th scope="col" style="width: 9%">Weight</th>
+              <th scope="col" style="width: 11%">Amount</th>
               <th scope="col" style="width: 12%; text-align: right">Price</th>
               <th scope="col" style="width: 6%; text-align: right">Left</th>
               <th scope="col" style="width: 17%">Status</th>
@@ -45,7 +45,7 @@
                 <th scope="row"><%= value.productName %></th>
                 <td class="dim"><%= value.productCollection %></td>
                 <td class="dim"><%= value.productSize %></td>
-                <td class="dim"><%= value.productWeight ? value.productWeight + ' kg' : '-' %></td>
+                <td class="dim amount"><%= value.productWeight ? value.productWeight + ' kg' : value.productVolume ? value.productVolume + ' L' : value.productCapsules ? value.productCapsules + ' caps' : '-' %></td>
                 <td class="price">₩<%= Number(value.productPrice).toLocaleString('en-US') %></td>
                 <td class="num <%= value.productLeftCount > 0 ? 'dim' : 'zero' %>"><%= value.productLeftCount %></td>
                 <td>
@@ -112,6 +112,14 @@
               <option value="5">5 kg</option>
             </select>
           </label>
+          <div class="pair">
+            <label class="field">Volume (L)
+              <input class="input product-volume" type="number" min="0" step="0.01" name="productVolume" placeholder="0.69" />
+            </label>
+            <label class="field">Capsules
+              <input class="input product-capsules" type="number" min="0" step="1" name="productCapsules" placeholder="500" />
+            </label>
+          </div>
           <label class="field">Description
             <textarea class="textarea product-desc" name="productDesc"
               placeholder="Short product description"></textarea>
