@@ -24,7 +24,9 @@ class ProductService {
         if (inquiry.productCollection)
             match.productCollection = inquiry.productCollection;
         if (inquiry.search) {
-            match.productName = { $regex: new RegExp(inquiry.search, "i") };
+            // search while typing: "(" or "[" must not break the regex
+            const text = String(inquiry.search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            match.productName = { $regex: new RegExp(text, "i") };
         }
 
         const sort: T =
