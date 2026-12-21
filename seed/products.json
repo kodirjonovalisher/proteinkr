@@ -123,5 +123,250 @@
     "price": 7900,
     "stock": 100,
     "description": "Tritan shaker bottle, 690 ml."
+  },
+  {
+    "slug": "protein-kr-whey-vanilla-2kg",
+    "name": "Protein KR Whey Protein, Vanilla, 2 kg",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 2,
+    "price": 79000,
+    "stock": 42,
+    "description": "2 kg tub. 24 g of protein per serving, 66 servings."
+  },
+  {
+    "slug": "protein-kr-whey-chocolate-2kg",
+    "name": "Protein KR Whey Protein, Chocolate, 2 kg",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 2,
+    "price": 79000,
+    "stock": 38,
+    "description": "2 kg tub. 24 g of protein per serving, 66 servings."
+  },
+  {
+    "slug": "protein-kr-whey-strawberry-1kg",
+    "name": "Protein KR Whey Protein, Strawberry, 1 kg",
+    "collection": "PROTEIN",
+    "size": "NORMAL",
+    "weight": 1,
+    "price": 44500,
+    "stock": 30,
+    "description": "1 kg tub. 24 g of protein per serving, 33 servings."
+  },
+  {
+    "slug": "protein-kr-whey-isolate-unflavored-1kg",
+    "name": "Protein KR Whey Isolate, Unflavored, 1 kg",
+    "collection": "PROTEIN",
+    "size": "NORMAL",
+    "weight": 1,
+    "price": 68000,
+    "stock": 26,
+    "description": "1 kg tub. 27 g of protein per serving, 33 servings."
+  },
+  {
+    "slug": "protein-kr-whey-isolate-cookies-2-5kg",
+    "name": "Protein KR Whey Isolate, Cookies and Cream, 2.5 kg",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 2.5,
+    "price": 139000,
+    "stock": 14,
+    "description": "2.5 kg tub. 27 g of protein per serving, 83 servings."
+  },
+  {
+    "slug": "protein-kr-casein-chocolate-900g",
+    "name": "Protein KR Micellar Casein, Chocolate, 900 g",
+    "collection": "PROTEIN",
+    "size": "NORMAL",
+    "weight": 0.9,
+    "price": 61500,
+    "stock": 24,
+    "description": "900 g tub. 24 g of slow-release protein per serving, 28 servings."
+  },
+  {
+    "slug": "protein-kr-plant-protein-vanilla-900g",
+    "name": "Protein KR Plant Protein, Vanilla, 900 g",
+    "collection": "PROTEIN",
+    "size": "NORMAL",
+    "weight": 0.9,
+    "price": 57000,
+    "stock": 20,
+    "description": "900 g tub. 21 g of pea and rice protein per serving, 28 servings."
+  },
+  {
+    "slug": "protein-kr-mass-gainer-chocolate-5kg",
+    "name": "Protein KR Mass Gainer, Chocolate, 5 kg",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 5,
+    "price": 74500,
+    "stock": 16,
+    "description": "5 kg bag. 50 g of protein and 250 g of carbs per serving, 33 servings."
+  },
+  {
+    "slug": "protein-kr-vitamin-d3-120",
+    "name": "Protein KR Vitamin D3 2000 IU, 120 Softgels",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "capsules": 120,
+    "price": 18500,
+    "stock": 70,
+    "description": "2000 IU of vitamin D3 per softgel, 120 softgels."
+  },
+  {
+    "slug": "protein-kr-multivitamin-men-90",
+    "name": "Protein KR Multivitamin for Men, 90 Capsules",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "capsules": 90,
+    "price": 24900,
+    "stock": 55,
+    "description": "Daily multivitamin and mineral blend for men, 90 capsules."
+  },
+  {
+    "slug": "protein-kr-vitamin-c-1000-100",
+    "name": "Protein KR Vitamin C 1000 mg, 100 Capsules",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "capsules": 100,
+    "price": 14900,
+    "stock": 80,
+    "description": "1000 mg of vitamin C per capsule, 100 capsules."
+  },
+  {
+    "slug": "protein-kr-magnesium-glycinate-120",
+    "name": "Protein KR Magnesium Glycinate, 120 Capsules",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "capsules": 120,
+    "price": 21900,
+    "stock": 45,
+    "description": "Chelated magnesium glycinate, 120 capsules."
+  },
+  {
+    "slug": "protein-kr-zinc-50-100",
+    "name": "Protein KR Zinc 50 mg, 100 Capsules",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "capsules": 100,
+    "price": 12900,
+    "stock": 60,
+    "description": "50 mg of zinc per capsule, 100 capsules."
+  },
+  {
+    "slug": "protein-kr-protein-shake-chocolate-330",
+    "name": "Protein KR Ready-to-Drink Protein Shake, Chocolate, 330 ml",
+    "collection": "DRINK",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.33,
+    "price": 3200,
+    "stock": 120,
+    "description": "Ready to drink. 25 g of protein per bottle, 330 ml."
+  },
+  {
+    "slug": "protein-kr-bcaa-drink-lemon-lime-500",
+    "name": "Protein KR BCAA Drink, Lemon Lime, 500 ml",
+    "collection": "DRINK",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.5,
+    "price": 2800,
+    "stock": 90,
+    "description": "Ready-to-drink BCAA, 5 g per bottle, 500 ml."
+  },
+  {
+    "slug": "protein-kr-electrolyte-orange-500",
+    "name": "Protein KR Electrolyte Drink, Orange, 500 ml",
+    "collection": "DRINK",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.5,
+    "price": 2200,
+    "stock": 110,
+    "description": "Sodium, potassium and magnesium, zero sugar, 500 ml."
+  },
+  {
+    "slug": "protein-kr-pre-workout-berry-355",
+    "name": "Protein KR Pre-Workout Energy Drink, Berry, 355 ml",
+    "collection": "DRINK",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.355,
+    "price": 3000,
+    "stock": 100,
+    "description": "Caffeine and beta-alanine, zero sugar, 355 ml can."
+  },
+  {
+    "slug": "protein-kr-energy-drink-citrus-355",
+    "name": "Protein KR Zero Sugar Energy Drink, Citrus, 355 ml",
+    "collection": "DRINK",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.355,
+    "price": 2600,
+    "stock": 100,
+    "description": "150 mg of caffeine, zero sugar, 355 ml can."
+  },
+  {
+    "slug": "protein-kr-shaker-clear-700",
+    "name": "Protein KR Shaker Bottle, Clear, 700 ml",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.7,
+    "price": 8900,
+    "stock": 120,
+    "description": "BPA-free shaker with a leak-proof flip cap and a mixing ball, 700 ml."
+  },
+  {
+    "slug": "protein-kr-shaker-black-600",
+    "name": "Protein KR Shaker Bottle, Matte Black, 600 ml",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.6,
+    "price": 8500,
+    "stock": 100,
+    "description": "Matte shaker with a leak-proof flip cap, 600 ml."
+  },
+  {
+    "slug": "protein-kr-steel-shaker-750",
+    "name": "Protein KR Steel Shaker Bottle, 750 ml",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.75,
+    "price": 19900,
+    "stock": 40,
+    "description": "Stainless steel shaker that keeps drinks cold, 750 ml."
+  },
+  {
+    "slug": "protein-kr-shaker-storage-blue-700",
+    "name": "Protein KR Shaker with Storage, Blue, 700 ml",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "volume": 0.7,
+    "price": 12900,
+    "stock": 60,
+    "description": "Shaker with a storage compartment for powder or capsules, 700 ml."
+  },
+  {
+    "slug": "protein-kr-gym-water-jug-3-8",
+    "name": "Protein KR Gym Water Jug, 3.8 L",
+    "collection": "GEAR",
+    "size": "LARGE",
+    "weight": 0,
+    "volume": 3.8,
+    "price": 17900,
+    "stock": 50,
+    "description": "Half-gallon-plus gym jug with time markers and a carry handle, 3.8 L."
   }
 ]
