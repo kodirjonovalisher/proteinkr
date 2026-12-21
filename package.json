@@ -1,7 +1,7 @@
 {
   "name": "proteinkr",
   "version": "1.0.0",
-  "description": "Protein KR sports nutrition store backend",
+  "description": "Nutrition KR sports nutrition store backend",
   "main": "src/server.ts",
   "scripts": {
     "start": "ts-node src/server.ts",

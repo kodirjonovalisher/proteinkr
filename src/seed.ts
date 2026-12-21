@@ -54,6 +54,10 @@ const IMAGE_DIR = path.join(SEED_DIR, "images");
 const UPLOAD_DIR = path.join(ROOT, "uploads", "products");
 const IMAGE_EXT = [".png", ".jpg", ".jpeg", ".webp"];
 
+/** The store was first called "Protein KR". Products saved under that name are renamed, not added a second time. */
+const OLD_BRAND = "Protein KR";
+const NEW_BRAND = "Nutrition KR";
+
 const COLLECTIONS: string[] = Object.values(ProductCollection);
 const SIZES: string[] = Object.values(ProductSize);
 const WEIGHTS: number[] = Object.values(ProductWeight).filter(
@@ -156,6 +160,19 @@ async function main() {
         process.exit(1);
     }
     await mongoose.connect(process.env.MONGO_URL);
+
+    let renamed = 0;
+    for (const { p } of rows) {
+        if (!p.name.startsWith(NEW_BRAND + " ")) continue;
+        const key = { productName: p.name, productSize: p.size, productWeight: p.weight };
+        if (await ProductModel.exists(key)) continue;
+        const res = await ProductModel.updateOne(
+            { productName: OLD_BRAND + p.name.slice(NEW_BRAND.length), productSize: p.size, productWeight: p.weight },
+            { $set: { productName: p.name } }
+        );
+        renamed += res.modifiedCount;
+    }
+    if (renamed) console.log(`${renamed} products renamed from "${OLD_BRAND}" to "${NEW_BRAND}".`);
 
     let created = 0;
     let updated = 0;
