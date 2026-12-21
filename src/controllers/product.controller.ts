@@ -36,6 +36,22 @@ productController.getProducts = async (req: Request, res: Response) => {
     }
 };
 
+productController.getProductsCount = async (req: Request, res: Response) => {
+    try {
+        console.log("getProductsCount");
+        const { productCollection, search } = req.query;
+        const total = await productService.getProductsCount({
+            productCollection: productCollection ? (productCollection as ProductCollection) : undefined,
+            search: search ? String(search) : undefined,
+        });
+        res.status(HttpCode.OK).json({ total });
+    } catch (err) {
+        console.log("Error, getProductsCount:", err);
+        if (err instanceof Errors) res.status(err.code).json(err);
+        else res.status(Errors.standard.code).json(Errors.standard);
+    }
+};
+
 productController.getProduct = async (req: ExtendedRequest, res: Response) => {
     try {
         console.log("getProduct");

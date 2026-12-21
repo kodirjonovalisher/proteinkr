@@ -25,6 +25,7 @@ router.get("/member/top-users", memberController.getTopUsers);
 /** Product */
 
 router.get("/product/all", productController.getProducts);
+router.get("/product/count", productController.getProductsCount);
 router.get("/product/:id",
     memberController.retrieveAuth,
     productController.getProduct);
