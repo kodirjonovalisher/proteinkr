@@ -27,6 +27,7 @@ export enum ProductStatus {
 export enum ProductCollection {
     PROTEIN = "PROTEIN",
     CREATINE = "CREATINE",
+    AMINO = "AMINO",
     VITAMIN = "VITAMIN",
     GEAR = "GEAR",
     DRINK = "DRINK",
