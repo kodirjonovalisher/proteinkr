@@ -112,9 +112,9 @@ button { cursor: pointer; }
 .hero-art { display: block; width: 100%; max-width: 520px; height: auto; }
 /* home: copy on the left, product shelf on the right */
 .hero-wide { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; }
-.hero-wide .hero-copy { flex: 1 1 320px; }
-.hero-wide .hero-art-wrap { flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; }
-.hero-wide .hero-art { max-width: 640px; }
+.hero-wide .hero-copy { flex: 0 1 400px; }
+.hero-wide .hero-art-wrap { flex: 1 1 480px; min-width: 0; display: flex; justify-content: center; }
+.hero-wide .hero-art { max-width: 720px; }
 
 .card {
   flex: 1 1 400px;
