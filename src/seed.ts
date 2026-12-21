@@ -208,7 +208,7 @@ async function main() {
         );
         console.log(`Demo data: ${demo.members} members and ${demo.orders} orders added, ${views} products got 5 to 15 views.`);
         await describeMembers(members);
-        console.log("Where to see them: admin panel > Users (all of them), home page > Most active members (the top 8 by points).");
+        console.log("Where to see them: admin panel > Users (all of them), home page > Most active members (the top 4 by points).");
     }
     await mongoose.disconnect();
 }
