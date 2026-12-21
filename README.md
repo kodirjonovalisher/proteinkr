@@ -9,3 +9,14 @@ Sports nutrition store backend (Node, Express, TypeScript, MongoDB, EJS admin pa
 3. Run `npm run start:dev`.
 
 The admin panel is available at http://localhost:3003/admin.
+
+## Starter products
+
+`seed/products.json` holds the starter catalogue (prices in Korean won). Photos live in `seed/images/` and are matched by file name: `<slug>.png` (or `.jpg`, `.jpeg`, `.webp`).
+
+```
+npm run seed:check   # checks the file and photos, does not touch the database
+npm run seed         # adds the products (safe to run again)
+```
+
+A product with a photo goes live. A product without a photo is saved as PAUSE, so it stays hidden from the store until you add its photo and run `npm run seed` again. Running it again resets these products to the values in the file.

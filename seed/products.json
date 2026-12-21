@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "on-gold-standard-whey-5lb",
+    "name": "Optimum Nutrition Gold Standard 100% Whey, Double Rich Chocolate",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 2.3,
+    "price": 158800,
+    "stock": 24,
+    "description": "5 lb (2.29 kg) tub. 24 g of protein per serving, 74 servings."
+  },
+  {
+    "slug": "nutricost-creatine-500g",
+    "name": "Nutricost Creatine Monohydrate, Unflavored, 500 g",
+    "collection": "CREATINE",
+    "size": "NORMAL",
+    "weight": 0.5,
+    "price": 42500,
+    "stock": 60,
+    "description": "Micronized creatine monohydrate powder. 5 g per serving, 100 servings."
+  },
+  {
+    "slug": "nutricost-l-arginine-300g",
+    "name": "Nutricost L-Arginine Powder, 300 g",
+    "collection": "AMINO",
+    "size": "NORMAL",
+    "weight": 0.3,
+    "price": 25900,
+    "stock": 35,
+    "description": "Food grade L-arginine powder, 300 g per container."
+  },
+  {
+    "slug": "nutricost-bcaa-500caps",
+    "name": "Nutricost BCAA Capsules, 500 Count",
+    "collection": "AMINO",
+    "size": "SMALL",
+    "weight": 0,
+    "price": 38000,
+    "stock": 40,
+    "description": "Branched chain amino acids. 1,000 mg per serving, 250 servings."
+  },
+  {
+    "slug": "ku-sports-shaker-black",
+    "name": "KU Sports Shaker Bottle, Black",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "price": 9900,
+    "stock": 80,
+    "description": "Black shaker bottle with a flip-top lid for protein shakes."
+  },
+  {
+    "slug": "california-gold-whey-isolate-2-27kg",
+    "name": "California Gold Nutrition Whey Protein Isolate, Unflavored, 2.27 kg",
+    "collection": "PROTEIN",
+    "size": "LARGE",
+    "weight": 2.3,
+    "price": 157800,
+    "stock": 18,
+    "description": "Unflavored whey protein isolate in a 2.27 kg tub."
+  },
+  {
+    "slug": "rule1-whey-isolate-910g",
+    "name": "Rule1 Whey Protein Isolate, Chocolate Fudge, 910 g",
+    "collection": "PROTEIN",
+    "size": "NORMAL",
+    "weight": 0.9,
+    "price": 104200,
+    "stock": 22,
+    "description": "Whey protein isolate in a 910 g tub."
+  },
+  {
+    "slug": "universal-micronized-creatine-500g",
+    "name": "Universal Nutrition Micronized Creatine Monohydrate, Unflavored, 500 g",
+    "collection": "CREATINE",
+    "size": "NORMAL",
+    "weight": 0.5,
+    "price": 46100,
+    "stock": 45,
+    "description": "Micronized creatine monohydrate powder, 500 g."
+  },
+  {
+    "slug": "nutricost-creatine-500caps",
+    "name": "Nutricost Creatine Monohydrate Capsules, 500 Count",
+    "collection": "CREATINE",
+    "size": "SMALL",
+    "weight": 0,
+    "price": 45800,
+    "stock": 30,
+    "description": "Creatine monohydrate in capsules, 0.75 g per capsule."
+  },
+  {
+    "slug": "nutricost-beta-alanine-240caps",
+    "name": "Nutricost Beta-Alanine 3400 mg, 240 Capsules",
+    "collection": "AMINO",
+    "size": "SMALL",
+    "weight": 0,
+    "price": 22500,
+    "stock": 50,
+    "description": "Beta-alanine capsules, 240 count."
+  },
+  {
+    "slug": "now-omega-3-ultra-180",
+    "name": "NOW Foods Ultra Omega-3 EPA DHA, 180 Softgels",
+    "collection": "VITAMIN",
+    "size": "SMALL",
+    "weight": 0,
+    "price": 49500,
+    "stock": 40,
+    "description": "Fish oil with EPA and DHA, 180 softgels."
+  },
+  {
+    "slug": "proshaker-tritan-690ml",
+    "name": "ProShaker Tritan Shaker Bottle, 690 ml",
+    "collection": "GEAR",
+    "size": "NORMAL",
+    "weight": 0,
+    "price": 7900,
+    "stock": 100,
+    "description": "Tritan shaker bottle, 690 ml."
+  }
+]
