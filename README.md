@@ -16,7 +16,8 @@ The admin panel is available at http://localhost:3003/admin.
 
 ```
 npm run seed:check   # checks the file and photos, does not touch the database
-npm run seed         # adds the products (safe to run again)
+npm run seed         # adds the products, the demo members and their orders (safe to run again)
+npm run seed -- --no-members   # products only
 ```
 
 A new product with a photo goes live. A product without a photo is saved as PAUSE, so it stays hidden from the store until you add its photo and run `npm run seed` again.

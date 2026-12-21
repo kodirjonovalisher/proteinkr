@@ -11,12 +11,15 @@ import {
     ProductStatus,
     ProductWeight,
 } from "./libs/enums/product.enum";
+import { loadMembers, seedMembers, seedViews, validateMembers } from "./seed-members";
 
 /**
  * Starter catalogue for the store.
  *
- *   npm run seed         add the products from seed/products.json (safe to run again)
- *   npm run seed:check   only check the file and the photos, does not touch the database
+ *   npm run seed                   add the products from seed/products.json, the demo members
+ *                                  from seed/members.json and their orders (safe to run again)
+ *   npm run seed -- --no-members   products only, no demo members, orders or views
+ *   npm run seed:check             only check the files and the photos, does not touch the database
  *
  * A new product goes live (PROCESS) when a photo named seed/images/<slug>.png (or .jpg, .jpeg, .webp)
  * exists. Without a photo it is saved as PAUSE, so it stays hidden from the store.
@@ -24,6 +27,9 @@ import {
  * Running it again updates name-matched products (type, price, description, amount, photo) from the file.
  * It never resets the stock or a status you changed in the admin. The only exception: a product that
  * had no photo and gets one now goes live.
+ *
+ * Demo members (see src/seed-members.ts): about 10 members with 2 or 3 finished orders each, and products
+ * with fewer than 5 views get 5 to 15. A member that already has orders gets no new ones.
  */
 
 interface SeedProduct {
@@ -114,9 +120,12 @@ async function main() {
         fs.readFileSync(path.join(SEED_DIR, "products.json"), "utf8")
     );
 
-    const problems = validate(list);
+    const withMembers = !process.argv.includes("--no-members");
+    const members = withMembers ? loadMembers(SEED_DIR) : [];
+
+    const problems = [...validate(list), ...validateMembers(members)];
     if (problems.length) {
-        console.error("seed/products.json has problems:");
+        console.error("The seed files have problems:");
         problems.forEach((p) => console.error("  - " + p));
         process.exit(1);
     }
@@ -135,6 +144,7 @@ async function main() {
         }))
     );
     console.log(`${list.length} products, ${live} with a photo, ${list.length - live} without.`);
+    if (withMembers) console.log(`${members.length} demo members (2 or 3 finished orders each).`);
 
     if (dryRun) {
         console.log("Check only: nothing was written.");
@@ -189,6 +199,15 @@ async function main() {
     }
 
     console.log(`Done. ${created} created, ${updated} updated, ${wentLive} went live (new photo).`);
+
+    if (withMembers) {
+        const views = await seedViews();
+        const demo = await seedMembers(
+            members,
+            list.map((p) => ({ name: p.name, size: p.size, weight: p.weight }))
+        );
+        console.log(`Demo data: ${demo.members} members and ${demo.orders} orders added, ${views} products got 5 to 15 views.`);
+    }
     await mongoose.disconnect();
 }
 
