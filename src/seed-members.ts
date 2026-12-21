@@ -205,3 +205,22 @@ export async function seedMembers(
 
     return { members, orders };
 }
+
+/** What is really in the database for the demo members (read from the database, not from this run) */
+export async function describeMembers(list: SeedMember[]): Promise<void> {
+    const found = await MemberModel.find({ memberNick: { $in: list.map((m) => m.nick) } })
+        .select("memberNick memberStatus memberPoints")
+        .lean();
+
+    const rows = [];
+    for (const m of found) {
+        rows.push({
+            member: m.memberNick,
+            status: m.memberStatus,
+            points: m.memberPoints,
+            orders: await OrderModel.countDocuments({ memberId: m._id }),
+        });
+    }
+    console.table(rows);
+    console.log(`${found.length} of ${list.length} demo members are in the database.`);
+}
