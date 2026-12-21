@@ -144,7 +144,7 @@ async function main() {
         }))
     );
     console.log(`${list.length} products, ${live} with a photo, ${list.length - live} without.`);
-    if (withMembers) console.log(`${members.length} demo members (2 or 3 finished orders each).`);
+    if (withMembers) console.log(`${members.length} demo members (finished orders each, ${members.filter((m) => m.image).length} with a photo).`);
 
     if (dryRun) {
         console.log("Check only: nothing was written.");
@@ -208,7 +208,7 @@ async function main() {
         );
         console.log(`Demo data: ${demo.members} members and ${demo.orders} orders added, ${views} products got 5 to 15 views.`);
         await describeMembers(members);
-        console.log("Where to see them: admin panel > Users (all of them), home page > Most active members (the top 4 by points).");
+        console.log("Where to see them: admin panel > Users (all of them), home page > Most active members (the top 8 by points).");
     }
     await mongoose.disconnect();
 }

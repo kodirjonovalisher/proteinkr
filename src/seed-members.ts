@@ -15,8 +15,10 @@ import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD } from "./libs/config";
 /**
  * Demo members for the store (seed/members.json), run from src/seed.ts.
  *
- * - Each member gets 2 or 3 finished orders made from the seed products. It only happens
- *   when the member has no orders yet, so running the seed again adds nothing twice.
+ * - Each member gets 2 or 3 finished orders made from the seed products ("orders" in members.json
+ *   sets an exact number, for the very active ones). It only happens when the member has no orders yet,
+ *   so running the seed again adds nothing twice.
+ * - A member with "image" in members.json gets that photo from seed/images/members/ (copied to uploads/members/).
  * - Their points are the number of orders, the same as the app gives when an order is paid.
  * - Products with fewer than 5 views get 5 to 15 views. Products that already have more are left alone.
  * - The same input always gives the same result (nothing here is really random).
@@ -24,10 +26,15 @@ import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD } from "./libs/config";
  */
 
 export interface SeedMember {
+    /** shown in the store, e.g. "Qudrat Rakhimov" */
     nick: string;
     phone: string;
     address: string;
     desc: string;
+    /** exact number of finished orders, default is 2 or 3 */
+    orders?: number;
+    /** file name in seed/images/members/ */
+    image?: string;
 }
 
 /** The fields that identify a product in seed/products.json */
@@ -36,6 +43,10 @@ export interface SeedProductKey {
     size: string;
     weight: number;
 }
+
+const ROOT = path.join(__dirname, "..");
+const MEMBER_IMAGE_DIR = path.join(ROOT, "seed", "images", "members");
+const MEMBER_UPLOAD_DIR = path.join(ROOT, "uploads", "members");
 
 const MIN_VIEWS = 5;
 const MAX_VIEWS = 15;
@@ -54,7 +65,8 @@ export function validateMembers(list: SeedMember[]): string[] {
     const phones = new Set<string>();
     list.forEach((m, i) => {
         const at = `member #${i + 1} ${m.nick ?? "(no nick)"}`;
-        if (!m.nick || !/^[A-Za-z0-9._]{3,20}$/.test(m.nick)) problems.push(`${at}: nick must be 3 to 20 letters, digits, dots or underscores`);
+        if (!m.nick || !/^[A-Za-z0-9._-]+( [A-Za-z0-9._-]+)*$/.test(m.nick) || m.nick.length < 3 || m.nick.length > 24)
+            problems.push(`${at}: nick must be 3 to 24 letters, digits, dots, dashes or underscores (single spaces are fine)`);
         if (nicks.has(m.nick)) problems.push(`${at}: nick is used twice`);
         nicks.add(m.nick);
         if (!m.phone) problems.push(`${at}: phone is missing`);
@@ -62,6 +74,10 @@ export function validateMembers(list: SeedMember[]): string[] {
         phones.add(m.phone);
         if (!m.address) problems.push(`${at}: address is missing`);
         if (!m.desc) problems.push(`${at}: desc is missing`);
+        if (m.orders !== undefined && (!Number.isInteger(m.orders) || m.orders < 1 || m.orders > 20))
+            problems.push(`${at}: orders must be a whole number from 1 to 20`);
+        if (m.image !== undefined && !fs.existsSync(path.join(MEMBER_IMAGE_DIR, m.image)))
+            problems.push(`${at}: photo seed/images/members/${m.image} does not exist`);
     });
     return problems;
 }
@@ -90,6 +106,14 @@ function random(seed: string): () => number {
 /** whole number from min to max, both included */
 function between(r: () => number, min: number, max: number): number {
     return min + Math.floor(r() * (max - min + 1));
+}
+
+/** Copies the member photo to uploads/members and returns the path the app stores ("uploads/members/<file>") */
+function copyMemberPhoto(file: string): string {
+    fs.mkdirSync(MEMBER_UPLOAD_DIR, { recursive: true });
+    const name = `seed-${file.toLowerCase()}`;
+    fs.copyFileSync(path.join(MEMBER_IMAGE_DIR, file), path.join(MEMBER_UPLOAD_DIR, name));
+    return `uploads/members/${name}`;
 }
 
 /** Products with fewer than 5 views get 5 to 15. Returns how many were changed. */
@@ -148,11 +172,16 @@ export async function seedMembers(
         );
         if (res.upsertedCount) members++;
 
+        // the photo is refreshed on every run, also for members that were added before
+        if (m.image) {
+            await MemberModel.updateOne({ memberNick: m.nick }, { $set: { memberImage: copyMemberPhoto(m.image) } }, { timestamps: false });
+        }
+
         const member = await MemberModel.findOne({ memberNick: m.nick }).select("_id").lean();
         if (!member || !pool.length) continue;
         if ((await OrderModel.countDocuments({ memberId: member._id })) > 0) continue;
 
-        const count = between(r, 2, 3);
+        const count = m.orders ?? between(r, 2, 3);
         const orderDocs: Record<string, unknown>[] = [];
         const itemDocs: Record<string, unknown>[] = [];
 
@@ -209,7 +238,7 @@ export async function seedMembers(
 /** What is really in the database for the demo members (read from the database, not from this run) */
 export async function describeMembers(list: SeedMember[]): Promise<void> {
     const found = await MemberModel.find({ memberNick: { $in: list.map((m) => m.nick) } })
-        .select("memberNick memberStatus memberPoints")
+        .select("memberNick memberStatus memberPoints memberImage")
         .lean();
 
     const rows = [];
@@ -218,6 +247,7 @@ export async function describeMembers(list: SeedMember[]): Promise<void> {
             member: m.memberNick,
             status: m.memberStatus,
             points: m.memberPoints,
+            photo: m.memberImage ? "yes" : "no",
             orders: await OrderModel.countDocuments({ memberId: m._id }),
         });
     }

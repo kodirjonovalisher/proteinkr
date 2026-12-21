@@ -1,12 +1,16 @@
 [
-  { "nick": "sardor_fit",  "phone": "010-0000-0001", "address": "Changwon, South Korea", "desc": "Powerlifting, four days a week." },
-  { "nick": "madina.gym",  "phone": "010-0000-0002", "address": "Busan, South Korea",    "desc": "Gym before work, whey after." },
-  { "nick": "jasur_pro",   "phone": "010-0000-0003", "address": "Gimhae, South Korea",   "desc": "Training for my first bodybuilding show." },
-  { "nick": "dilnoza_fit", "phone": "010-0000-0004", "address": "Seoul, South Korea",    "desc": "Pilates and strength training." },
-  { "nick": "bekzod_lift", "phone": "010-0000-0005", "address": "Changwon, South Korea", "desc": "Deadlift is my favourite lift." },
-  { "nick": "mike_strong", "phone": "010-0000-0006", "address": "Daegu, South Korea",    "desc": "Gym every day." },
-  { "nick": "emma.lifts",  "phone": "010-0000-0007", "address": "Seoul, South Korea",    "desc": "Lifting and meal prep." },
-  { "nick": "daniel_fit",  "phone": "010-0000-0008", "address": "Busan, South Korea",    "desc": "Runner who started lifting." },
-  { "nick": "sophia.gym",  "phone": "010-0000-0009", "address": "Changwon, South Korea", "desc": "CrossFit on weekends." },
-  { "nick": "ryan_power",  "phone": "010-0000-0010", "address": "Incheon, South Korea",  "desc": "Building strength, one rep at a time." }
+  { "nick": "sardor_fit", "phone": "010-0000-0001", "address": "Changwon, South Korea", "desc": "Powerlifting, four days a week.", "image": "sardor-fit.jpg" },
+  { "nick": "madina.gym", "phone": "010-0000-0002", "address": "Busan, South Korea", "desc": "Gym before work, whey after.", "image": "madina-gym.jpg" },
+  { "nick": "jasur_pro", "phone": "010-0000-0003", "address": "Gimhae, South Korea", "desc": "Training for my first bodybuilding show.", "image": "jasur-pro.jpg" },
+  { "nick": "dilnoza_fit", "phone": "010-0000-0004", "address": "Seoul, South Korea", "desc": "Pilates and strength training.", "image": "dilnoza-fit.jpg" },
+  { "nick": "bekzod_lift", "phone": "010-0000-0005", "address": "Changwon, South Korea", "desc": "Deadlift is my favourite lift.", "image": "bekzod-lift.jpg" },
+  { "nick": "mike_strong", "phone": "010-0000-0006", "address": "Daegu, South Korea", "desc": "Gym every day.", "image": "mike-strong.jpg" },
+  { "nick": "emma.lifts", "phone": "010-0000-0007", "address": "Seoul, South Korea", "desc": "Lifting and meal prep.", "image": "emma-lifts.jpg" },
+  { "nick": "daniel_fit", "phone": "010-0000-0008", "address": "Busan, South Korea", "desc": "Runner who started lifting.", "image": "daniel-fit.jpg" },
+  { "nick": "sophia.gym", "phone": "010-0000-0009", "address": "Changwon, South Korea", "desc": "CrossFit on weekends.", "image": "sophia-gym.jpg" },
+  { "nick": "ryan_power", "phone": "010-0000-0010", "address": "Incheon, South Korea", "desc": "Building strength, one rep at a time.", "image": "ryan-power.jpg" },
+  { "nick": "Qudrat Rakhimov", "phone": "010-0000-0011", "address": "Changwon, South Korea", "desc": "Strength coach, trains before sunrise.", "orders": 8, "image": "qudrat-rakhimov.jpg" },
+  { "nick": "Alex Carter", "phone": "010-0000-0012", "address": "Busan, South Korea", "desc": "Bodybuilding prep and meal planning.", "orders": 7, "image": "alex-carter.jpg" },
+  { "nick": "Martin Hughes", "phone": "010-0000-0013", "address": "Seoul, South Korea", "desc": "Powerlifter, 5x5 every week.", "orders": 6, "image": "martin-hughes.jpg" },
+  { "nick": "Aziza Yusupova", "phone": "010-0000-0014", "address": "Gimhae, South Korea", "desc": "Fitness trainer and group class coach.", "orders": 6, "image": "aziza-yusupova.jpg" }
 ]
