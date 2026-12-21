@@ -18,9 +18,12 @@ import {
  *   npm run seed         add the products from seed/products.json (safe to run again)
  *   npm run seed:check   only check the file and the photos, does not touch the database
  *
- * A product goes live (PROCESS) when a photo named seed/images/<slug>.png (or .jpg, .jpeg, .webp)
+ * A new product goes live (PROCESS) when a photo named seed/images/<slug>.png (or .jpg, .jpeg, .webp)
  * exists. Without a photo it is saved as PAUSE, so it stays hidden from the store.
- * Running it again resets these products to the values in the file.
+ *
+ * Running it again updates name-matched products (type, price, description, amount, photo) from the file.
+ * It never resets the stock or a status you changed in the admin. The only exception: a product that
+ * had no photo and gets one now goes live.
  */
 
 interface SeedProduct {
@@ -28,7 +31,12 @@ interface SeedProduct {
     name: string;
     collection: string;
     size: string;
+    /** kg, 0 = not applicable */
     weight: number;
+    /** liters, optional */
+    volume?: number;
+    /** capsules or softgels, optional */
+    capsules?: number;
     price: number;
     stock: number;
     description: string;
@@ -54,6 +62,14 @@ function findImage(slug: string): string | null {
     return null;
 }
 
+/** Same wording the admin table uses */
+function amountOf(p: SeedProduct): string {
+    if (p.weight) return `${p.weight} kg`;
+    if (p.volume) return `${p.volume} L`;
+    if (p.capsules) return `${p.capsules} caps`;
+    return "-";
+}
+
 function validate(list: SeedProduct[]): string[] {
     const problems: string[] = [];
     const slugs = new Set<string>();
@@ -70,6 +86,14 @@ function validate(list: SeedProduct[]): string[] {
         if (!COLLECTIONS.includes(p.collection)) problems.push(`${at}: unknown collection "${p.collection}"`);
         if (!SIZES.includes(p.size)) problems.push(`${at}: unknown size "${p.size}"`);
         if (!WEIGHTS.includes(p.weight)) problems.push(`${at}: weight ${p.weight} is not one of ${WEIGHTS.join(", ")}`);
+
+        const volume = p.volume ?? 0;
+        const capsules = p.capsules ?? 0;
+        if (typeof volume !== "number" || volume < 0) problems.push(`${at}: volume must be 0 or more (liters)`);
+        if (!Number.isInteger(capsules) || capsules < 0) problems.push(`${at}: capsules must be a whole number`);
+        if ([p.weight, volume, capsules].filter((n) => n > 0).length > 1)
+            problems.push(`${at}: use only one of weight, volume or capsules`);
+
         if (!Number.isInteger(p.price) || p.price <= 0) problems.push(`${at}: price must be a whole number of won`);
         if (!Number.isInteger(p.stock) || p.stock < 0) problems.push(`${at}: stock must be 0 or more`);
     });
@@ -104,13 +128,13 @@ async function main() {
         rows.map(({ p, image }) => ({
             product: p.name.length > 52 ? p.name.slice(0, 51) + "…" : p.name,
             type: p.collection,
+            amount: amountOf(p),
             price: "₩" + p.price.toLocaleString("en-US"),
             stock: p.stock,
             photo: image ? "yes" : "no",
-            status: image ? ProductStatus.PROCESS : ProductStatus.PAUSE,
         }))
     );
-    console.log(`${list.length} products, ${live} with a photo (live), ${list.length - live} without (paused).`);
+    console.log(`${list.length} products, ${live} with a photo, ${list.length - live} without.`);
 
     if (dryRun) {
         console.log("Check only: nothing was written.");
@@ -125,28 +149,46 @@ async function main() {
 
     let created = 0;
     let updated = 0;
+    let wentLive = 0;
     for (const { p, image } of rows) {
-        const productImages = image ? [copyImage(p.slug, image)] : [];
+        const key = { productName: p.name, productSize: p.size, productWeight: p.weight };
+        const existing = await ProductModel.findOne(key).select("productImages").lean();
+        const hadPhoto = Boolean(existing?.productImages?.length);
+
+        // fields the file owns: refreshed on every run
+        const set: Record<string, unknown> = {
+            productCollection: p.collection,
+            productPrice: p.price,
+            productDesc: p.description,
+            productVolume: p.volume ?? 0,
+            productCapsules: p.capsules ?? 0,
+        };
+        // fields the admin owns: written once, when the product is created
+        const onInsert: Record<string, unknown> = {
+            productLeftCount: p.stock,
+            productViews: 0,
+        };
+
+        if (image) {
+            set.productImages = [copyImage(p.slug, image)];
+            if (!hadPhoto) {
+                set.productStatus = ProductStatus.PROCESS; // first photo: go live
+                wentLive++;
+            }
+        } else {
+            onInsert.productStatus = ProductStatus.PAUSE;
+        }
+
         const res = await ProductModel.updateOne(
-            { productName: p.name, productSize: p.size, productWeight: p.weight },
-            {
-                $set: {
-                    productStatus: image ? ProductStatus.PROCESS : ProductStatus.PAUSE,
-                    productCollection: p.collection,
-                    productPrice: p.price,
-                    productLeftCount: p.stock,
-                    productDesc: p.description,
-                    productImages,
-                },
-                $setOnInsert: { productViews: 0 },
-            },
+            key,
+            { $set: set, $setOnInsert: onInsert },
             { upsert: true, runValidators: true }
         );
         if (res.upsertedCount) created++;
         else updated++;
     }
 
-    console.log(`Done. ${created} created, ${updated} updated.`);
+    console.log(`Done. ${created} created, ${updated} updated, ${wentLive} went live (new photo).`);
     await mongoose.disconnect();
 }
 
